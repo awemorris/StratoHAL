@@ -1564,7 +1564,7 @@ draw_elements_3d(
 		glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ibo_normal);
 		glEnable(GL_BLEND);
 		glBlendEquation(GL_FUNC_ADD);
-		glBlendFunc(GL_ONE, GL_ONE);
+		glBlendFunc(GL_SRC_ALPHA, GL_ONE);
 		break;
 	case PIPELINE_SUB:
 		glUseProgram(program_normal);
