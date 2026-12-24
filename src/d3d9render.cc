@@ -956,14 +956,18 @@ D3D9RenderImage3DCross(
 		}
 	}
 
+    // DrawPrimitives3D() adds a half pixel to the right and bottom edges.
+    // Subtract one physical pixel here to avoid stretching the images.
+    float right = (float)nScreenWidth - 1.0f / fScale;
+    float bottom = (float)nScreenHeight - 1.0f / fScale;
     DrawPrimitives3D(0.0f,
 					 0.0f,
-					 (float)nScreenWidth,
+					 right,
 					 0.0f,
 					 0.0f,
-					 (float)nScreenHeight,
-					 (float)nScreenWidth,
-					 (float)nScreenHeight,
+					 bottom,
+					 right,
+					 bottom,
 					 src1_image,
 					 src2_image,
 					 s1_tx[0], s1_ty[0], s1_tx[1], s1_ty[1],
