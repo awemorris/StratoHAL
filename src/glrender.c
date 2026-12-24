@@ -1572,8 +1572,10 @@ draw_elements_3d(
 		glBindBuffer(GL_ARRAY_BUFFER, vbo_normal);
 		glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ibo_normal);
 		glEnable(GL_BLEND);
-		glBlendEquation(GL_FUNC_SUBTRACT);
-		glBlendFunc(GL_ONE, GL_ONE);
+		/* Subtract the source from the destination, but keep the destination alpha. */
+		glBlendEquation(GL_FUNC_REVERSE_SUBTRACT);
+		glBlendFunc(GL_SRC_ALPHA, GL_ONE);
+		glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_FALSE);
 		break;
 	case PIPELINE_DIM:
 		glUseProgram(program_dim);
@@ -1629,6 +1631,10 @@ draw_elements_3d(
 
 	/* Render primitives. */
 	glDrawElements(GL_TRIANGLE_STRIP, 4, GL_UNSIGNED_SHORT, 0);
+
+	/* Restore the color mask because it also affects glClear(). */
+	if (pipeline == PIPELINE_SUB)
+		glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
 }
 
 /* Upload a texture. */
