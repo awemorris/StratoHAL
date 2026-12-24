@@ -1263,7 +1263,7 @@ CreatePipelineState()
 		addBlendDesc.RenderTarget[i].BlendEnable = TRUE;
 		addBlendDesc.RenderTarget[i].BlendOp = D3D12_BLEND_OP_ADD;
 		addBlendDesc.RenderTarget[i].BlendOpAlpha = D3D12_BLEND_OP_ADD;
-		addBlendDesc.RenderTarget[i].SrcBlend = D3D12_BLEND_ONE;
+		addBlendDesc.RenderTarget[i].SrcBlend = D3D12_BLEND_SRC_ALPHA;
 		addBlendDesc.RenderTarget[i].SrcBlendAlpha = D3D12_BLEND_ONE;
 		addBlendDesc.RenderTarget[i].DestBlend = D3D12_BLEND_ONE;
 		addBlendDesc.RenderTarget[i].DestBlendAlpha = D3D12_BLEND_ONE;
@@ -1272,6 +1272,7 @@ CreatePipelineState()
 		addBlendDesc.RenderTarget[i].RenderTargetWriteMask = D3D12_COLOR_WRITE_ENABLE_ALL;
 	}
 
+	// Keeps the destination alpha.
 	D3D12_BLEND_DESC subBlendDesc = {};
 	for (int i = 0; i < 2; i++)
 	{
@@ -1279,9 +1280,9 @@ CreatePipelineState()
 		subBlendDesc.RenderTarget[i].BlendOp = D3D12_BLEND_OP_REV_SUBTRACT;
 		subBlendDesc.RenderTarget[i].BlendOpAlpha = D3D12_BLEND_OP_REV_SUBTRACT;
 		subBlendDesc.RenderTarget[i].SrcBlend = D3D12_BLEND_SRC_ALPHA;
-		subBlendDesc.RenderTarget[i].SrcBlendAlpha = D3D12_BLEND_SRC_ALPHA;
-		subBlendDesc.RenderTarget[i].DestBlend = D3D12_BLEND_INV_SRC_ALPHA;
-		subBlendDesc.RenderTarget[i].DestBlendAlpha = D3D12_BLEND_INV_SRC_ALPHA;
+		subBlendDesc.RenderTarget[i].SrcBlendAlpha = D3D12_BLEND_ZERO;
+		subBlendDesc.RenderTarget[i].DestBlend = D3D12_BLEND_ONE;
+		subBlendDesc.RenderTarget[i].DestBlendAlpha = D3D12_BLEND_ONE;
 		subBlendDesc.RenderTarget[i].LogicOp = D3D12_LOGIC_OP_NOOP;
 		subBlendDesc.RenderTarget[i].LogicOpEnable = FALSE;
 		subBlendDesc.RenderTarget[i].RenderTargetWriteMask = D3D12_COLOR_WRITE_ENABLE_ALL;
