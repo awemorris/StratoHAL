@@ -189,6 +189,20 @@ elseif(CMAKE_C_COMPILER_ID MATCHES "Clang" OR CMAKE_C_COMPILER_ID STREQUAL "GNU"
   set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -O2 -g -DNDEBUG")
 endif()
 
+# GCC vectorizes few of the drawing loops at -O2.  In a release build, let it
+# vectorize the files that include drawimage.h, as -O3 would.
+if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
+  set_property(
+    SOURCE
+      src/image.c
+      src/sse.c src/sse2.c src/sse3.c src/sse4.c src/sse42.c
+      src/avx.c src/avx2.c src/scalar.c
+    APPEND PROPERTY COMPILE_OPTIONS
+      $<$<CONFIG:Release>:-ftree-vectorize>
+      $<$<CONFIG:Release>:-fvect-cost-model=dynamic>
+  )
+endif()
+
 # ---
 
 #
